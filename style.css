@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b1120;
+  overflow: hidden;
+  font-family: conso;
+}
+
+/* Background Glow */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+}
+
+body::before {
+  width: 350px;
+  height: 350px;
+  background: #00d9ff;
+  left: -120px;
+  top: -120px;
+}
+
+body::after {
+  width: 350px;
+  height: 350px;
+  background: #8b5cf6;
+  right: -120px;
+  bottom: -120px;
+}
+
+/* Clock Card */
+.clock {
+  width: 600px;
+  padding: 40px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 0 35px rgba(0, 255, 255, 0.15),
+    inset 0 0 15px rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.title {
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 8px;
+  margin-bottom: 30px;
+}
+
+.time {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.time span {
+  width: 95px;
+  height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+  background: #111827;
+  color: #00e5ff;
+  font-size: 60px;
+  font-weight: bold;
+  text-shadow:
+    0 0 10px #00e5ff,
+    0 0 25px #00e5ff;
+  box-shadow:
+    inset 0 0 15px rgba(255, 255, 255, 0.05),
+    0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+.colon {
+  width: auto !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: 60px;
+}
+
+.ampm {
+  margin-top: 20px;
+  color: #00e5ff;
+  font-size: 22px;
+  letter-spacing: 5px;
+}
+
+.date {
+  margin-top: 25px;
+  color: white;
+  font-size: 17px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .clock {
+    width: 95%;
+    padding: 25px;
+  }
+  .time span {
+    width: 60px;
+    height: 75px;
+    font-size: 38px;
+  }
+  .colon {
+    font-size: 38px;
+  }
+  .title {
+    font-size: 15px;
+    letter-spacing: 5px;
+  }
+  .date { font-size: 14px; }
+}
